@@ -29,7 +29,7 @@
     adwaita-qt
 
     # media
-    mpv
+    # mpv
     lowfi
     imv
     playerctl
