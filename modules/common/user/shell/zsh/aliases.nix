@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   programs.zsh.shellAliases = {
     # === Core Shortcuts ===
     c = "clear";
@@ -55,6 +55,7 @@
     nixarch = "sudo nix flake archive";
     nixgc = "sudo nix-collect-garbage";
     nixup = "sudo nix flake update --flake";
+    update-claude-sha = ''${pkgs.python3}/bin/python3 "$(git rev-parse --show-toplevel)/scripts/update-claude-sha.py"'';
     osrebuild = "nh os switch";
   };
 }

@@ -4,7 +4,7 @@
   # Private marketplace over SSH; bump `rev` to update.
   programs.claude-code.marketplaces.agents-marketplace = builtins.fetchGit {
     url = "git@git.exness.io:platform-private/agents-marketplace.git";
-    rev = "2c64f12eefd9e8cd4a259b19a64c0f6c20c1f8dc";
+    rev = "bf4f15dc88ea2b2b7dfadaf0001ac547da2fae06";
   };
 
   programs.claude-code.plugins = [
@@ -19,15 +19,15 @@
     (pkgs.fetchFromGitHub {
       owner = "JuliusBrussee";
       repo = "caveman";
-      rev = "ad473752bdc86ca96d7289443228d4c53ec119a8"; # v4.1.0
-      hash = "sha256-Of/urSM5WlXBg1gJzW4FgaMRRQBvX/VXJdc3w3jw0bg=";
+      rev = "35c0b3066f039a5e49f07faec2585270da15e37f"; # v5.1.0
+      hash = "sha256-T985t1rbKbHstrs1xBmtq82B/BQuDJfwtVyd2DZpQDA=";
     })
     # diagram-design: diagrams as self-contained HTML/SVG.
     (pkgs.fetchFromGitHub {
       owner = "cathrynlavery";
       repo = "diagram-design";
-      rev = "795eec47fd376e5dda0b9e056a49520060cd2f13"; # v2.6.181
-      hash = "sha256-C0L3iyMYOkTk39yPslIkwkUTCKx8Y7KM89oitHGp2PA=";
+      rev = "8007a1d6b5c758f6c7eeb41e2aa0950e969bc0f9"; # v2.6.186
+      hash = "sha256-BMxDY3rRz1JVJp7jcy4DshK5M5XtCIiPJuUG1Q1DSq4=";
     })
   ];
 }

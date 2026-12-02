@@ -7,6 +7,7 @@
   claude = inputs.claude.packages.${pkgs.stdenv.hostPlatform.system};
 in {
   imports = [
+    ./grafana-mcp.nix
     ./hindsight.nix
     ./kubernetes-mcp.nix
     ./plugins.nix

@@ -8,11 +8,11 @@
 }: let
   hindsight = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "hindsight-coding-agents";
-    version = "0.8.7";
+    version = "0.9.1";
 
     src = pkgs.fetchurl {
       url = "https://registry.npmjs.org/@vectorize-io/${pname}/-/${pname}-${version}.tgz";
-      hash = "sha256-+a2LjH34w2PPBdu/11CJQkzNVKygz+4nrimOKKIXVn0=";
+      hash = "sha256-aQu1yJrzUr4TyVkO1M8DC0G5L6njhDyN1VzSXa0mV7Y=";
     };
 
     installPhase = ''
@@ -33,7 +33,6 @@
       ];
     }
   ];
-
 in {
   programs.claude-code = {
     settings.hooks = {
