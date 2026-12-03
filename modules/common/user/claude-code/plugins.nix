@@ -2,10 +2,10 @@
 # Their hooks call `node` from PATH (provided by the develop module).
 {pkgs, ...}: {
   # Private marketplace over SSH; bump `rev` to update.
-  programs.claude-code.marketplaces.agents-marketplace = builtins.fetchGit {
-    url = "git@git.exness.io:platform-private/agents-marketplace.git";
-    rev = "bf4f15dc88ea2b2b7dfadaf0001ac547da2fae06";
-  };
+  # programs.claude-code.marketplaces.agents-marketplace = builtins.fetchGit {
+  #   url = "git@git.exness.io:platform-private/agents-marketplace.git";
+  #   rev = "bf4f15dc88ea2b2b7dfadaf0001ac547da2fae06";
+  # };
 
   programs.claude-code.plugins = [
     # Ponytail: "lazy senior dev" mode — minimal code, YAGNI, stdlib first.
