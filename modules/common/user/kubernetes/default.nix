@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   imports = [
     ./k9s
-    ./minikube.nix
     ./k3s.nix
   ];
 
