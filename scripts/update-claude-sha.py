@@ -23,7 +23,7 @@ sources = json.loads(subprocess.check_output(
         plugins = import ./plugins.nix { inherit pkgs; };
         hindsight = import ./hindsight.nix { inherit lib pkgs; };
       in {
-        "plugins.nix" = builtins.filter builtins.isAttrs plugins.programs.claude-code.plugins;
+        "plugins.nix" = builtins.attrValues plugins.programs.claude-code.plugins;
         "hindsight.nix" = [ (builtins.fromJSON (
           builtins.head (builtins.match "(.*)/skill" hindsight.programs.claude-code.skills.hindsight-coding-agent)
         )) ];

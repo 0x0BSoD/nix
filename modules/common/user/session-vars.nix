@@ -1,6 +1,6 @@
 {pkgs, ...}: let
   clipboardCmd =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "pbcopy"
     else "wl-copy";
 in {

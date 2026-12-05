@@ -1,6 +1,6 @@
 {pkgs, ...}: let
   tmux-spotify-info =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then
       pkgs.stdenvNoCC.mkDerivation {
         pname = "tmux-spotify-info";

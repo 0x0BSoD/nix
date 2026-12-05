@@ -31,7 +31,7 @@
             settings.Lua.diagnostics.globals = ["vim"];
           };
           # F#/dotnet build; no Darwin binary cache, so it compiles from source there.
-          marksman.enable = !pkgs.stdenv.isDarwin;
+          marksman.enable = !pkgs.stdenv.hostPlatform.isDarwin;
           nil_ls.enable = true;
           pyright.enable = true;
           ruff.enable = true;

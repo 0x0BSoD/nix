@@ -22,5 +22,5 @@
       yazi
       yq
     ])
-    ++ lib.optionals pkgs.stdenv.isDarwin [pkgs.coreutils];
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [pkgs.coreutils];
 }

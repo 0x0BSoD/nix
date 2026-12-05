@@ -11,7 +11,7 @@
   # instead of per-project dev shells. pkg-config resolves Requires: chains,
   # so the whole public dep chain must be here — if a build fails with
   # "Package 'X' was not found", append the package that ships X.pc.
-  home.sessionVariables = lib.optionalAttrs pkgs.stdenv.isLinux {
+  home.sessionVariables = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
     PKG_CONFIG_PATH = let
       devs = map lib.getDev (with pkgs; [
         libayatana-appindicator

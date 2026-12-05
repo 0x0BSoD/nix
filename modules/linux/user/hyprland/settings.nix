@@ -21,10 +21,13 @@
         extend_border_grab_area = 30;
       };
 
+      layers = {
+        layers_hog_keyboard_focus = true;
+      };
+
       misc = {
         disable_hyprland_logo = true;
         always_follow_on_dnd = true;
-        layers_hog_keyboard_focus = true;
         animate_manual_resizes = false;
         enable_swallow = true;
         focus_on_activate = true;
@@ -54,7 +57,6 @@
 
       master = {
         new_status = "master";
-        special_scale_factor = 1;
       };
 
       decoration = {
