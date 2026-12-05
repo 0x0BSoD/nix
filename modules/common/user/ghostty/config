@@ -6,16 +6,14 @@ font-thicken = true
 theme = Nord
 
 custom-shader = "./cubes.glsl"
-# custom-shader = "./cursor_lightning.glsl"
 custom-shader = "./ripple_cursor.glsl"
 custom-shader = "./cursor_warp.glsl"
-# custom-shader = "./singularity.glsl"
 custom-shader-animation = always
 
 shell-integration-features = no-cursor
 
 # adjust-cell-height = 35%
-alpha-blending = native
+alpha-blending = linear
 copy-on-select = clipboard
 cursor-style = block
 cursor-style-blink = true
