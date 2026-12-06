@@ -45,7 +45,6 @@ in {
       "${appsPath}/ghostty"
       "${appsPath}/shell"
 
-      "${appsPath}/goland.nix"
       "${appsPath}/zen-browser.nix"
       "${appsPath}/spicetify.nix"
 
