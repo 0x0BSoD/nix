@@ -42,7 +42,6 @@
     casks = [
       "caffeine"
       "docker-desktop"
-      "ollama-app"
     ];
   };
 }
