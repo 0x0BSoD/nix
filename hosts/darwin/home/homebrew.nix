@@ -33,8 +33,6 @@
 
     taps = builtins.attrNames config.nix-homebrew.taps;
 
-    casks = [
-      "docker-desktop"
-    ];
+    casks = [];
   };
 }

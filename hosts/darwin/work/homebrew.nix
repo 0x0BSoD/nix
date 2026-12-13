@@ -41,7 +41,6 @@
 
     casks = [
       "caffeine"
-      "docker-desktop"
     ];
   };
 }

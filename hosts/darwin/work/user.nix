@@ -22,7 +22,6 @@ in {
       stateVersion = "25.11";
       packages = with pkgs; [
         asciiquarium
-        docker-compose
         lfk
         pinentry_mac
       ];
@@ -47,6 +46,7 @@ in {
 
       "${appsPath}/develop"
       "${appsPath}/kubernetes"
+      "${appsPath}/podman.nix"
 
       "${appsPath}/bat.nix"
       "${appsPath}/btop.nix"

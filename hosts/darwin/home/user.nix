@@ -30,6 +30,7 @@ in {
       "${appsPath}/git/git.home.nix"
       "${appsPath}/develop"
       "${appsPath}/kubernetes"
+      "${appsPath}/podman.nix"
       "${appsPath}/bat.nix"
       "${appsPath}/btop.nix"
       "${appsPath}/chatgpt.nix"
