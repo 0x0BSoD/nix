@@ -58,10 +58,12 @@
 
     # rust
     cargo
+    cargo-audit
+    cargo-llvm-cov
+    clippy
+    rust-analyzer
     rustc
     rustfmt
-    rust-analyzer
-    clippy
 
     # python
     python314

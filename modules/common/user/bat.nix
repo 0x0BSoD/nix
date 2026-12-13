@@ -6,7 +6,7 @@
       pager = "never";
       theme = "Nord";
       style = "full";
-      color = "always";
+      color = "auto"; # "always" colors piped output too: heredocs, `$(cat ...)` and agent tools get escape codes
       italic-text = "always";
     };
   };
