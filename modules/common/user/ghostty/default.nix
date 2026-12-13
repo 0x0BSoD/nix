@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -7,7 +8,12 @@
 
   home.packages = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [pkgs.ghostty-bin];
 
-  xdg.configFile."ghostty/config".source = ./config;
+  # attach to (or create) the "ghostty" tmux session on every new window
+  xdg.configFile."ghostty/config".text =
+    builtins.readFile ./config
+    + ''
+      command = ${config.programs.tmux.package}/bin/tmux new-session -A -s ghostty
+    '';
 
   home.file.".config/ghostty/singularity.glsl" = {
     text = ''
@@ -752,20 +758,6 @@
           vec3 blendedColor = terminalColor.rgb + cubes.rgb;
           fragColor = vec4(blendedColor, terminalColor.a);
       }
-    '';
-    executable = true;
-  };
-
-  home.file.".config/ghostty/startup.sh" = {
-    text = ''
-      #!/usr/bin/env bash
-      SESSION_NAME="ghostty"
-      if tmux has-session -t $SESSION_NAME 2>/dev/null; then
-        tmux attach-session -t $SESSION_NAME
-      else
-        tmux new-session -s $SESSION_NAME -d
-        tmux attach-session -t $SESSION_NAME
-      fi
     '';
     executable = true;
   };
