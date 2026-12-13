@@ -20,6 +20,8 @@ in {
     enable = true;
     package = claude.claude-code;
     settings = {
+      env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
+      teammateMode = "auto";
       enabledPlugins = {
         "k8s-decommission@agents-marketplace" = true;
         "capi-cluster@agents-marketplace" = true;
