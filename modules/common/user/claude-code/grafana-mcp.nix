@@ -1,4 +1,8 @@
-{lib, pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   programs.claude-code.mcpServers.grafana = {
     type = "stdio";
     command = lib.getExe pkgs.mcp-grafana;

@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   imports = [
     ./k9s
-    ./k3s.nix
   ];
 
   home.packages = with pkgs; [
