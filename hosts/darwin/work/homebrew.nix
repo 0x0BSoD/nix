@@ -35,8 +35,6 @@
 
     brews = [
       "clusterctl"
-      "gh"
-      "glab"
     ];
 
     casks = [

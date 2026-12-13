@@ -74,11 +74,13 @@
     nodejs_24
 
     # tools
-    pkg-config
+    gh
+    glab
+    gnumake
     helm-ls
+    pkg-config
     shellcheck
     shfmt
     stylua
-    gnumake
   ];
 }
