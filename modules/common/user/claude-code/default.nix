@@ -22,14 +22,6 @@ in {
     settings = {
       env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
       teammateMode = "auto";
-      enabledPlugins = {
-        "k8s-decommission@agents-marketplace" = true;
-        "capi-cluster@agents-marketplace" = true;
-        "k8s-hosts@agents-marketplace" = true;
-        "lb-dns@agents-marketplace" = true;
-        "lb-mr@agents-marketplace" = true;
-        "redis@agents-marketplace" = true;
-      };
     };
   };
 

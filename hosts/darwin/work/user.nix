@@ -40,6 +40,7 @@ in {
       inputs.spicetify-nix.homeManagerModules.spicetify
       inputs.nixvim.homeModules.nixvim
 
+      ./claude-code.nix
       ./teleport.nix
 
       "${appsPath}/git/git.work.nix"
