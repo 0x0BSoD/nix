@@ -29,5 +29,19 @@
       rev = "8007a1d6b5c758f6c7eeb41e2aa0950e969bc0f9"; # v2.6.186
       hash = "sha256-BMxDY3rRz1JVJp7jcy4DshK5M5XtCIiPJuUG1Q1DSq4=";
     };
+    # unslop: turns AI-looking UI into a designed interface.
+    unslop = pkgs.fetchFromGitHub {
+      owner = "heydamir";
+      repo = "unslop";
+      rev = "896748a3220f50b16070b065941d9abba9e9b4f3";
+      hash = "sha256-lRcFp2BYLjgsWBxcAIzmUHvg2vxhzg7zX4iJonupQug=";
+    };
+    # i-have-adhd: ADHD-friendly output shaping.
+    i-have-adhd = pkgs.fetchFromGitHub {
+      owner = "ayghri";
+      repo = "i-have-adhd";
+      rev = "8347fdd7968f65f25748708f3baa59626b42dce5"; # v0.5.0
+      hash = "sha256-ptb/D+74lo0JKse+QCCSVxWzhlqYbqY71lbrulchvNM=";
+    };
   };
 }
