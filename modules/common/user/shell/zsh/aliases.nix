@@ -4,6 +4,19 @@
     c = "clear";
     mkdir = "mkdir -p";
     rd = "rmdir";
+    md = "mkdir -p";
+    _ = "sudo ";
+    history = "fc -l 1";
+    "-" = "cd -";
+    "1" = "cd -1";
+    "2" = "cd -2";
+    "3" = "cd -3";
+    "4" = "cd -4";
+    "5" = "cd -5";
+    "6" = "cd -6";
+    "7" = "cd -7";
+    "8" = "cd -8";
+    "9" = "cd -9";
 
     # === Utils and Apps ===
     cat = "bat -p";
@@ -57,5 +70,12 @@
     nixup = "sudo nix flake update --flake";
     update-claude-sha = ''${pkgs.python3}/bin/python3 "$(git rev-parse --show-toplevel)/scripts/update-claude-sha.py"'';
     osrebuild = "nh os switch";
+  };
+
+  programs.zsh.shellGlobalAliases = {
+    "..." = "../..";
+    "...." = "../../..";
+    "....." = "../../../..";
+    "......" = "../../../../..";
   };
 }

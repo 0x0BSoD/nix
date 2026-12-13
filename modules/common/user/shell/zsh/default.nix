@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   programs.zsh = {
     enable = true;
 
@@ -10,19 +14,12 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
-    initContent = builtins.readFile ./initContent.sh;
-
-    oh-my-zsh = {
-      enable = true;
-      extraConfig = ''
-        DISABLE_UNTRACKED_FILES_DIRTY="true"
-        COMPLETION_WAITING_DOTS=true
-        zstyle ':omz:update' mode disabled # Disable auto update
-      '';
-      plugins = [
-        "fzf"
-      ];
-    };
+    initContent = lib.mkMerge [
+      # Must precede the fzf integration so its ^I / ^R bindings land in the emacs keymap
+      # (EDITOR=nvim would otherwise make zsh start in viins).
+      (lib.mkOrder 100 "bindkey -e")
+      (builtins.readFile ./initContent.sh)
+    ];
 
     setOptions = [
       "EXTENDED_HISTORY"
@@ -34,6 +31,20 @@
       "INC_APPEND_HISTORY"
       "SHARE_HISTORY"
       "NO_BEEP"
+      "NO_FLOW_CONTROL"
+      # directories
+      "AUTO_CD"
+      "AUTO_PUSHD"
+      "PUSHD_IGNORE_DUPS"
+      "PUSHDMINUS"
+      # completion
+      "AUTO_MENU"
+      "COMPLETE_IN_WORD"
+      "ALWAYS_TO_END"
+      # misc
+      "MULTIOS"
+      "LONG_LIST_JOBS"
+      "INTERACTIVE_COMMENTS"
     ];
   };
 
