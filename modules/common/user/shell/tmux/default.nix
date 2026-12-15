@@ -29,6 +29,8 @@
           | ${pkgs.coreutils}/bin/cut -c 1-60
       '';
 in {
+  imports = [./job-indicator.nix];
+
   home.packages = [
     tmux-spotify-info
   ];
