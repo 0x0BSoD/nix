@@ -761,4 +761,91 @@
     '';
     executable = true;
   };
+  home.file.".config/ghostty/cosmos.glsl" = {
+    text = ''
+      // Cosmic nebula + twinkling stars. Slow, dim, masked away from text.
+
+      const float SPEED = 0.02;      // global time scale (lower = slower)
+      const float BRIGHTNESS = 0.16; // max added light, keeps text readable
+      const float STAR_DENSITY = 0.965;
+
+      float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+      }
+
+      float noise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x),
+                     mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);
+      }
+
+      float fbm(vec2 p) {
+          float v = 0.0, a = 0.5;
+          mat2 r = mat2(0.8, -0.6, 0.6, 0.8);
+          for (int i = 0; i < 5; i++) {
+              v += a * noise(p);
+              p = r * p * 2.0 + 17.0;
+              a *= 0.5;
+          }
+          return v;
+      }
+
+      float stars(vec2 uv, float scale, float t) {
+          vec2 g = uv * scale;
+          vec2 id = floor(g);
+          vec2 f = fract(g) - 0.5;
+          float h = hash21(id);
+          if (h < STAR_DENSITY) return 0.0;
+          vec2 off = vec2(hash21(id + 3.1), hash21(id + 7.7)) - 0.5;
+          float d = length(f - off * 0.6);
+          float tw = 0.6 + 0.4 * sin(t * (0.5 + 2.0 * h) + h * 40.0);
+          return smoothstep(0.08, 0.0, d) * tw;
+      }
+
+      void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+          vec2 uv = fragCoord / iResolution.xy;
+          vec4 term = texture(iChannel0, uv);
+
+          float t = iTime * SPEED;
+          vec2 p = (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+
+          // domain-warped nebula, drifting slowly
+          vec2 q = vec2(fbm(p * 1.6 + t), fbm(p * 1.6 - t + 5.2));
+          float n = fbm(p * 1.8 + 1.8 * q + vec2(t * 0.6, -t * 0.4));
+          n = smoothstep(0.35, 0.95, n);
+
+          vec3 deep   = vec3(0.10, 0.05, 0.28); // indigo
+          vec3 violet = vec3(0.45, 0.12, 0.55);
+          vec3 teal   = vec3(0.05, 0.40, 0.55);
+          vec3 neb = mix(deep, violet, q.x);
+          neb = mix(neb, teal, q.y * n);
+          neb *= n;
+
+          // parallax star layers, very slow drift
+          float s = stars(p + vec2(t * 0.5, 0.0), 40.0, iTime)
+                  + 0.6 * stars(p + vec2(t * 0.25, 0.3), 80.0, iTime * 0.7);
+          vec3 starCol = mix(vec3(0.7, 0.8, 1.0), vec3(1.0, 0.9, 0.75), hash21(floor(p * 40.0)));
+
+          vec3 cosmos = (neb * 0.9 + s * starCol * 0.7) * BRIGHTNESS * 2.0;
+
+          // readability: fade cosmos near text (luma of nearby terminal pixels)
+          vec2 px = 1.0 / iResolution.xy;
+          float l = 0.0;
+          for (int i = -1; i <= 1; i++)
+              for (int j = -1; j <= 1; j++) {
+                  vec3 c = texture(iChannel0, uv + vec2(i, j) * px * 3.0).rgb;
+                  l = max(l, dot(c, vec3(0.299, 0.587, 0.114)));
+              }
+          float mask = 1.0 - smoothstep(0.08, 0.35, l);
+
+          // only brighten dark pixels; never push past a fixed ceiling
+          vec3 outc = term.rgb + cosmos * mask;
+          fragColor = vec4(outc, term.a);
+      }
+    '';
+    executable = true;
+  };
 }

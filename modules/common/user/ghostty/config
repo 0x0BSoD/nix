@@ -5,7 +5,7 @@ font-thicken = true
 
 theme = Nord
 
-custom-shader = "./cubes.glsl"
+custom-shader = "./cosmos.glsl"
 custom-shader = "./ripple_cursor.glsl"
 custom-shader = "./cursor_warp.glsl"
 custom-shader-animation = always

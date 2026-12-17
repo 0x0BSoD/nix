@@ -8,7 +8,8 @@
 in {
   imports = [
     ./grafana-mcp.nix
-    ./hindsight.nix
+    # Using on pause
+    # ./hindsight.nix
     ./kubernetes-mcp.nix
     ./plugins.nix
     ./statusline.nix
