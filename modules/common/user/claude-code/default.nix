@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
@@ -21,7 +22,10 @@ in {
     enable = true;
     package = claude.claude-code;
     settings = {
-      env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
+      env = {
+        CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
+        OBSIDIAN_VAULT_PATH = "${config.home.homeDirectory}/Documents/Obsidian/AIBrain";
+      };
       teammateMode = "auto";
     };
   };

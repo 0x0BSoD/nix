@@ -30,6 +30,13 @@
       rev = "896748a3220f50b16070b065941d9abba9e9b4f3";
       hash = "sha256-lRcFp2BYLjgsWBxcAIzmUHvg2vxhzg7zX4iJonupQug=";
     };
+    # obsidian-second-brain: Obsidian vault as a second brain.
+    obsidian-second-brain = pkgs.fetchFromGitHub {
+      owner = "eugeniughelbur";
+      repo = "obsidian-second-brain";
+      rev = "f8245927800bf91eaa55575739ba33edd738083c";
+      hash = "sha256-3wMZrK6iIxHtkDzgY+W7vzaev5wLQ+I9YG75wSLA118=";
+    };
     # i-have-adhd: ADHD-friendly output shaping.
     i-have-adhd = pkgs.fetchFromGitHub {
       owner = "ayghri";
