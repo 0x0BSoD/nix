@@ -38,6 +38,7 @@
     ];
 
     casks = [
+      "bitwarden"
       "caffeine"
     ];
   };

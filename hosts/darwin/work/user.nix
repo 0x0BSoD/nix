@@ -50,6 +50,7 @@ in {
       "${appsPath}/podman.nix"
 
       "${appsPath}/bat.nix"
+      "${appsPath}/bitwarden.nix"
       "${appsPath}/btop.nix"
       "${appsPath}/chatgpt.nix"
       "${appsPath}/claude-code"

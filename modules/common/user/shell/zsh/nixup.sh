@@ -3,7 +3,8 @@
 set -euo pipefail
 
 dir=${1:-.}
-sudo nix flake update --flake "$dir" "${@:2}"
+git -C "$dir" pull --ff-only
+sudo -H nix --extra-experimental-features "nix-command flakes" flake update --flake "$dir" "${@:2}"
 cd "$dir"
 
 # One line per node whose revision differs from HEAD: name, old, new, compare link.

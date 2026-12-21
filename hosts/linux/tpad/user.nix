@@ -34,6 +34,7 @@ in {
       "${appsPath}/kubernetes"
 
       "${appsPath}/bat.nix"
+      "${appsPath}/bitwarden.nix"
       "${appsPath}/btop.nix"
       "${appsPath}/chatgpt.nix"
       "${appsPath}/claude-code"

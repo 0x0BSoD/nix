@@ -27,6 +27,7 @@ in {
         OBSIDIAN_VAULT_PATH = "${config.home.homeDirectory}/Documents/Obsidian/AIBrain";
       };
       teammateMode = "auto";
+      tui = "fullscreen";
     };
   };
 
