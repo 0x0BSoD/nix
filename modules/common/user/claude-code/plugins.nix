@@ -6,8 +6,8 @@
     ponytail = pkgs.fetchFromGitHub {
       owner = "DietrichGebert";
       repo = "ponytail";
-      rev = "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846"; # v5.3.3
-      hash = "sha256-PhPtZbeX2wBp19GtWRy+fV93+fFYZe5S487eXPDl/us=";
+      rev = "4b36f09c2754e7663f93afe1ee8b79b684e59356"; # v5.4.0
+      hash = "sha256-kNRJM+H0I8UQxFu32lFKUZIgwU7jwZzi5vlVH7XzuAg=";
     };
     # Caveman: terse caveman-speak output to cut tokens.
     caveman = pkgs.fetchFromGitHub {
@@ -20,22 +20,22 @@
     diagram-design = pkgs.fetchFromGitHub {
       owner = "cathrynlavery";
       repo = "diagram-design";
-      rev = "8007a1d6b5c758f6c7eeb41e2aa0950e969bc0f9"; # v2.6.186
-      hash = "sha256-BMxDY3rRz1JVJp7jcy4DshK5M5XtCIiPJuUG1Q1DSq4=";
+      rev = "95425ddeaa260935288e498ac36f1a8a7cbd90e6";
+      hash = "sha256-teE/CnD7A7Eysa6eY8emf5nwoV61SU42gBzmZxw0ALk=";
     };
     # unslop: turns AI-looking UI into a designed interface.
     unslop = pkgs.fetchFromGitHub {
       owner = "heydamir";
       repo = "unslop";
-      rev = "896748a3220f50b16070b065941d9abba9e9b4f3";
-      hash = "sha256-lRcFp2BYLjgsWBxcAIzmUHvg2vxhzg7zX4iJonupQug=";
+      rev = "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd";
+      hash = "sha256-onlF8w/G19yL3MmaMkrnzWuy9pwCxE+ydWaqx/1LbyE=";
     };
     # obsidian-second-brain: Obsidian vault as a second brain.
     obsidian-second-brain = pkgs.fetchFromGitHub {
       owner = "eugeniughelbur";
       repo = "obsidian-second-brain";
-      rev = "f8245927800bf91eaa55575739ba33edd738083c";
-      hash = "sha256-3wMZrK6iIxHtkDzgY+W7vzaev5wLQ+I9YG75wSLA118=";
+      rev = "b274448a76c5846fe239d935cbe284ae862bfca4"; # v0.23.0
+      hash = "sha256-0xuyM/MZ1e4F2Qg20Y4vMYiHBLA9J6XtUt2nQRrhnJE=";
     };
     # i-have-adhd: ADHD-friendly output shaping.
     i-have-adhd = pkgs.fetchFromGitHub {
