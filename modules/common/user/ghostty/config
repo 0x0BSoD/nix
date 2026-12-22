@@ -22,8 +22,8 @@ mouse-hide-while-typing = true
 window-decoration = none
 window-colorspace = display-p3
 window-padding-balance = true
-window-padding-x = 0
-window-padding-y = 0
+window-padding-x = 2
+window-padding-y = 1
 window-save-state = always
 
 background-opacity = 0.80
