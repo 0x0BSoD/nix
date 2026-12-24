@@ -17,6 +17,7 @@ sources = json.loads(subprocess.check_output(
           };
           fetchurl = args: args;
           stdenvNoCC.mkDerivation = args: builtins.toJSON args.src;
+          runCommand = _: args: _: builtins.toJSON args.src;
           nodejs = "";
         };
         lib.getExe = value: value;
@@ -38,6 +39,8 @@ for filename, fetchers in sources.items():
     path = module_dir / filename
     original = updated = path.read_text()
     for source in fetchers:
+        if isinstance(source, str):
+            source = json.loads(source)
         command = ["nix", "store", "prefetch-file", "--json"]
         if source.get("unpack"):
             command.append("--unpack")

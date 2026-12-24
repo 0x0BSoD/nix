@@ -44,5 +44,21 @@
       rev = "8347fdd7968f65f25748708f3baa59626b42dce5"; # v0.5.0
       hash = "sha256-ptb/D+74lo0JKse+QCCSVxWzhlqYbqY71lbrulchvNM=";
     };
+    # Elephant-Goldfish Model: draft with deep context, review with fresh eyes.
+    elephant-goldfish = pkgs.fetchFromGitHub {
+      owner = "google";
+      repo = "elephant-goldfish-model";
+      rev = "b60338cdfbccfd2783ada25473513f3b2a20ac5f";
+      hash = "sha256-z6Ch1zJZyp/Pzbooa3aKnDhPnT3x9Fp58spq8/Mugtk=";
+    };
+    # claude-code-setup: recommends automations for a repo. One dir of the official marketplace.
+    claude-code-setup = pkgs.runCommand "claude-code-setup" {
+      src = pkgs.fetchFromGitHub {
+        owner = "anthropics";
+        repo = "claude-plugins-official";
+        rev = "c9308d8f85c0dd11919e9c9620743e5246980241";
+        hash = "sha256-URuxIAZKCaFV7MkCvO2aEQgp2JZGwfwFx2S6+on+L1Y=";
+      };
+    } "cp -r $src/plugins/claude-code-setup $out";
   };
 }
