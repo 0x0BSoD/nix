@@ -34,8 +34,8 @@
     obsidian-second-brain = pkgs.fetchFromGitHub {
       owner = "eugeniughelbur";
       repo = "obsidian-second-brain";
-      rev = "b274448a76c5846fe239d935cbe284ae862bfca4"; # v0.23.0
-      hash = "sha256-0xuyM/MZ1e4F2Qg20Y4vMYiHBLA9J6XtUt2nQRrhnJE=";
+      rev = "c90301100650df0bf8f67155c47d9f713194fe6d"; # v0.24.1
+      hash = "sha256-9ZFVAuWpjyR5pkXwk8LQS9bE3/0L7PvrzO3dQCoVa+4=";
     };
     # i-have-adhd: ADHD-friendly output shaping.
     i-have-adhd = pkgs.fetchFromGitHub {
