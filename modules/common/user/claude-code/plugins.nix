@@ -20,8 +20,8 @@
     diagram-design = pkgs.fetchFromGitHub {
       owner = "cathrynlavery";
       repo = "diagram-design";
-      rev = "95425ddeaa260935288e498ac36f1a8a7cbd90e6";
-      hash = "sha256-teE/CnD7A7Eysa6eY8emf5nwoV61SU42gBzmZxw0ALk=";
+      rev = "aadb0331b392a43329d6bae45f5976e22a519a24";
+      hash = "sha256-rWbYda9aQUssgVOplubY/MIyKg6yhypVV5dS2iOspgA=";
     };
     # unslop: turns AI-looking UI into a designed interface.
     unslop = pkgs.fetchFromGitHub {
