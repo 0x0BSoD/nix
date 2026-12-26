@@ -32,6 +32,7 @@ in {
 
       "${appsPath}/develop"
       "${appsPath}/kubernetes"
+      "${appsPath}/kolombo.nix"
 
       "${appsPath}/bat.nix"
       "${appsPath}/bitwarden.nix"

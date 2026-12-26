@@ -43,6 +43,10 @@
     };
     codex.url = "github:0x0bsod/codex-flake";
     claude.url = "github:0x0bsod/claude-flake";
+    kolombo = {
+      url = "github:0x0bsod/kolombo";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     zen-browser.url = "github:0xc000022070/zen-browser-flake/beta";
