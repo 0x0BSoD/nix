@@ -51,6 +51,8 @@ in {
       "${appsPath}/spicetify.nix"
 
       "${linuxPath}/appearance.nix"
+      "${linuxPath}/blender.nix"
+      "${linuxPath}/godot.nix"
       "${linuxPath}/hyprland"
       "${linuxPath}/nemo.nix"
       "${linuxPath}/other.nix"
