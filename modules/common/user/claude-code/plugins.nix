@@ -20,22 +20,22 @@
     diagram-design = pkgs.fetchFromGitHub {
       owner = "cathrynlavery";
       repo = "diagram-design";
-      rev = "aadb0331b392a43329d6bae45f5976e22a519a24";
-      hash = "sha256-rWbYda9aQUssgVOplubY/MIyKg6yhypVV5dS2iOspgA=";
+      rev = "987b52658a9dd4f1677a9fdd44c26c41d259bda4"; # v2.6.286
+      hash = "sha256-5qOpmZ+tnrDzDPMrbtYDFVMCpaithdsUJeuchJpD8Cg=";
     };
     # unslop: turns AI-looking UI into a designed interface.
     unslop = pkgs.fetchFromGitHub {
       owner = "heydamir";
       repo = "unslop";
-      rev = "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd";
-      hash = "sha256-onlF8w/G19yL3MmaMkrnzWuy9pwCxE+ydWaqx/1LbyE=";
+      rev = "86c7e48a902b3ebab404a79489efdf16ae068773"; # no tags
+      hash = "sha256-QXzzfgelQU/rDVDEPJfwhVTEQwwLCs/Bdc04Tjfe3Sk=";
     };
     # obsidian-second-brain: Obsidian vault as a second brain.
     obsidian-second-brain = pkgs.fetchFromGitHub {
       owner = "eugeniughelbur";
       repo = "obsidian-second-brain";
-      rev = "c90301100650df0bf8f67155c47d9f713194fe6d"; # v0.24.1
-      hash = "sha256-9ZFVAuWpjyR5pkXwk8LQS9bE3/0L7PvrzO3dQCoVa+4=";
+      rev = "25aa4ec41f8a45bc851abdfd6b13072443aa3d16"; # v0.24.2
+      hash = "sha256-8MwJZmCmhwCii4xydnip/1ZDmztOr2qiR/Ro8wzk8Kk=";
     };
     # i-have-adhd: ADHD-friendly output shaping.
     i-have-adhd = pkgs.fetchFromGitHub {
@@ -48,8 +48,8 @@
     elephant-goldfish = pkgs.fetchFromGitHub {
       owner = "google";
       repo = "elephant-goldfish-model";
-      rev = "b60338cdfbccfd2783ada25473513f3b2a20ac5f";
-      hash = "sha256-z6Ch1zJZyp/Pzbooa3aKnDhPnT3x9Fp58spq8/Mugtk=";
+      rev = "95a088f4348798a1e0053d026d27d9b4b81ec613"; # v0.2.0
+      hash = "sha256-1aKNiGSUN7Wy3kS+dielXvc8RBr+jOMD320lHbF6PXk=";
     };
     # claude-code-setup: recommends automations for a repo. One dir of the official marketplace.
     claude-code-setup = pkgs.runCommand "claude-code-setup" {
