@@ -21,7 +21,6 @@
     # === Utils and Apps ===
     cat = "bat -p";
     cd = "z";
-    claude = "claude --model sonnet --advisor opus";
     curl = "curlie";
     df = "duf -hide special";
     diff = "delta";
