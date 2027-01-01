@@ -6,6 +6,7 @@
     direnv
     gcc
     glib
+    imagemagick
     libgcc
     opencode
     openssl
