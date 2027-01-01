@@ -16,7 +16,9 @@
 
     # gamedev: router plus Godot, discipline, genre and workflow skills; other engines are
     # left out. The repo is a marketplace without plugin.json, so derive the manifest from
-    # its "gamedev" entry.
+    # its "gamedev" entry. Skills sit flat in skills/ for default discovery: home-manager
+    # symlinks the plugin's entries, and Claude Code rejects manifest paths that resolve
+    # outside the plugin directory.
     plugins.gamedev = pkgs.runCommand "gamedev" {
       src = pkgs.fetchFromGitHub {
         owner = "gamedev-skills";
@@ -27,10 +29,9 @@
       nativeBuildInputs = [pkgs.jq];
     } ''
       mkdir -p $out/.claude-plugin $out/skills
-      cp -r $src/router $src/LICENSE $src/NOTICE $out/
-      cp -r $src/skills/{godot,disciplines,genres,workflows} $out/skills/
-      jq -e '.plugins[] | select(.name == "gamedev") | {name, description, skills, hooks}
-        | .skills |= map(select(test("^\\./(router$|skills/(godot|disciplines|genres|workflows)/)")))' \
+      cp -r $src/LICENSE $src/NOTICE $out/
+      cp -r $src/router $src/skills/{godot,disciplines,genres,workflows}/*/ $out/skills/
+      jq -e '.plugins[] | select(.name == "gamedev") | {name, description, hooks}' \
         $src/.claude-plugin/marketplace.json > $out/.claude-plugin/plugin.json
     '';
   };

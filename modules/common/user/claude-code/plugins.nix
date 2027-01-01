@@ -1,6 +1,17 @@
 # Third-party Claude Code plugins, pinned and loaded via `--plugin-dir` (no `/plugin install` needed).
 # Their hooks call `node` from PATH (provided by the develop module).
-{pkgs, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
+  cfg = config.programs.claude-code;
+in {
+  # home-manager wraps each plugin in a directory of symlinks. Claude Code rejects the hook
+  # files ponytail's manifest names, as they resolve outside that wrapper. Link the source itself.
+  home.file."${cfg.configDir}/skills/ponytail".source = lib.mkForce cfg.plugins.ponytail;
+
   programs.claude-code.plugins = {
     # Ponytail: "lazy senior dev" mode — minimal code, YAGNI, stdlib first.
     ponytail = pkgs.fetchFromGitHub {
