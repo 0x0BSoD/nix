@@ -18,7 +18,7 @@
         hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
         hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
         exec(mod .. " + Space", "toggle-float")
-        exec(mod .. " + D", "rofi -show drun")
+        exec(mod .. " + D", "launcher")
         exec("ALT + Escape", "hyprlock")
         exec(mod .. " + SHIFT + Escape", "power-menu")
         hl.bind(mod .. " + P", hl.dsp.window.pseudo())
@@ -78,7 +78,7 @@
         exec("XF86AudioNext", "playerctl next")
         exec("XF86AudioPrev", "playerctl previous")
         exec("XF86AudioStop", "playerctl stop")
-        exec(mod .. " + V", "cliphist list | rofi -dmenu -p clipboard | cliphist decode | wl-copy")
+        exec(mod .. " + V", "cliphist list | launcher -dmenu -p clipboard | cliphist decode | wl-copy")
       end
     '';
   };

@@ -4,6 +4,7 @@
     ./exec-once.nix
     ./hyprland.nix
     ./hyprlock.nix
+    ./launcher.nix
     ./monitors.nix
     ./rofi
     ./scripts.nix

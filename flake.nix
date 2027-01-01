@@ -47,6 +47,10 @@
       url = "github:0x0bsod/kolombo";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    launcher = {
+      url = "github:0x0bsod/launcher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     zen-browser.url = "github:0xc000022070/zen-browser-flake/beta";

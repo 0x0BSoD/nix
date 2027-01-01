@@ -186,6 +186,26 @@
         "type": "github"
       }
     },
+    "launcher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798828448,
+        "narHash": "sha256-k3ZwZgHE6dXjak5Q/y2UK6tarhRZECBMBvQKFME1fVQ=",
+        "owner": "0x0bsod",
+        "repo": "launcher",
+        "rev": "ae4e4154d49d3e8164aeced6347bf5ca65e98221",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0x0bsod",
+        "repo": "launcher",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -363,6 +383,7 @@
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
         "kolombo": "kolombo",
+        "launcher": "launcher",
         "nix-darwin": "nix-darwin",
         "nix-flatpak": "nix-flatpak",
         "nix-homebrew": "nix-homebrew",
